@@ -1,0 +1,229 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.app { font-family: var(--font-sans); padding: 1rem 0; }
+.header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.header-icon { width: 40px; height: 40px; border-radius: var(--border-radius-md); background: #EAF3DE; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.header-title { font-size: 17px; font-weight: 500; color: var(--color-text-primary); }
+.header-sub { font-size: 12px; color: var(--color-text-secondary); }
+.total-badge { margin-left: auto; background: #EAF3DE; color: #3B6D11; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.tab { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; cursor: pointer; border: 0.5px solid var(--color-border-secondary); background: var(--color-background-secondary); color: var(--color-text-secondary); }
+.tab.active-salads   { background:#EAF3DE; color:#27500A; border-color:#C0DD97; }
+.tab.active-desserts { background:#FAEEDA; color:#633806; border-color:#FAC775; }
+.tab.active-chaat    { background:#FAECE7; color:#712B13; border-color:#F5C4B3; }
+.tab.active-drinks   { background:#E6F1FB; color:#0C447C; border-color:#B5D4F4; }
+.tab.active-dips     { background:#FAEEDA; color:#854F0B; border-color:#FAC775; }
+.tab.active-other    { background:#F1EFE8; color:#444441; border-color:#D3D1C7; }
+.sec-strip { display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:var(--border-radius-md); margin-bottom:1rem; }
+.ss-salads   { background:#EAF3DE; } .ss-salads .ss-title { color:#175C0C; } .ss-salads .ss-count { background:#C0DD97; color:#27500A; }
+.ss-desserts { background:#FAEEDA; } .ss-desserts .ss-title { color:#633806; } .ss-desserts .ss-count { background:#FAC775; color:#412402; }
+.ss-chaat    { background:#FAECE7; } .ss-chaat .ss-title { color:#993C1D; } .ss-chaat .ss-count { background:#F5C4B3; color:#4A1B0C; }
+.ss-drinks   { background:#E6F1FB; } .ss-drinks .ss-title { color:#0C447C; } .ss-drinks .ss-count { background:#B5D4F4; color:#042C53; }
+.ss-dips     { background:#FAEEDA; } .ss-dips .ss-title { color:#854F0B; } .ss-dips .ss-count { background:#FAC775; color:#412402; }
+.ss-other    { background:#F1EFE8; } .ss-other .ss-title { color:#444441; } .ss-other .ss-count { background:#D3D1C7; color:#2C2C2A; }
+.ss-title { font-size:15px; font-weight:500; }
+.ss-count { font-size:11px; font-weight:500; padding:2px 8px; border-radius:20px; margin-left:auto; }
+.recipe-card { background:var(--color-background-primary); border:0.5px solid var(--color-border-tertiary); border-radius:var(--border-radius-lg); overflow:hidden; margin-bottom:1rem; }
+.card-photo-wrap { position:relative; }
+.card-photo { width:100%; height:185px; object-fit:cover; object-position:center 40%; display:block; }
+.photo-overlay-inner { position:absolute; bottom:0; left:0; right:0; padding:0.75rem 1rem 0.6rem; background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 100%); }
+.recipe-num-pill { font-size:10px; font-weight:500; color:rgba(255,255,255,0.85); background:rgba(255,255,255,0.15); padding:2px 7px; border-radius:20px; display:inline-block; margin-bottom:4px; }
+.recipe-title-overlay { font-size:15px; font-weight:500; color:#fff; margin-bottom:4px; }
+.recipe-tags { display:flex; gap:5px; flex-wrap:wrap; }
+.recipe-tag { font-size:10px; color:rgba(255,255,255,0.85); background:rgba(255,255,255,0.15); padding:1px 6px; border-radius:20px; }
+.card-body { padding:0.9rem 1.1rem; }
+.source-row { display:flex; align-items:center; gap:7px; background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:7px 10px; margin-bottom:4px; }
+.source-link { font-size:11px; color:#185FA5; text-decoration:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; }
+.source-link:hover { text-decoration:underline; }
+.sec-label { font-size:12px; font-weight:500; color:var(--color-text-secondary); margin:12px 0 7px; display:flex; align-items:center; gap:5px; }
+.ing-grid { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+.ing-item { background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:6px 9px; }
+.ing-name { font-size:11px; font-weight:500; color:var(--color-text-primary); }
+.ing-qty { font-size:11px; color:var(--color-text-secondary); }
+.steps { display:flex; flex-direction:column; gap:7px; }
+.step { display:flex; gap:9px; align-items:flex-start; }
+.step-n { min-width:20px; height:20px; border-radius:50%; background:#EAF3DE; color:#3B6D11; font-size:10px; font-weight:500; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+.step-t { font-size:12px; color:var(--color-text-primary); line-height:1.5; }
+.tip { background:#EAF3DE; border-radius:var(--border-radius-md); padding:9px 11px; margin-top:10px; }
+.tip-label { font-size:10px; font-weight:500; color:#27500A; margin-bottom:3px; }
+.tip-text { font-size:11px; color:#3B6D11; line-height:1.5; }
+.empty { text-align:center; padding:2rem 1rem; color:var(--color-text-secondary); }
+.empty-icon { font-size:28px; opacity:0.35; margin-bottom:8px; }
+.empty-txt { font-size:13px; margin-bottom:12px; }
+.add-btn { width:100%; padding:10px; border:1.5px dashed var(--color-border-secondary); border-radius:var(--border-radius-lg); background:transparent; color:var(--color-text-secondary); font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; margin-top:4px; }
+.add-btn:hover { background:var(--color-background-secondary); }
+</style>
+
+<div class="app">
+  <h2 class="sr-only">Persistent recipe book with 6 sections, salads has 1 recipe with photo</h2>
+  <div class="header">
+    <div class="header-icon"><i class="ti ti-notebook" style="font-size:20px;color:#3B6D11;" aria-hidden="true"></i></div>
+    <div>
+      <div class="header-title">My Recipe Book</div>
+      <div class="header-sub" id="header-sub">6 sections · 1 recipe saved</div>
+    </div>
+    <span class="total-badge" id="total-badge">1 recipe</span>
+  </div>
+
+  <div class="tabs" id="tabs-row"></div>
+  <div id="panel-area"></div>
+</div>
+
+<script>
+const SECTIONS = [
+  { key:'salads',   label:'Salads',   icon:'ti-salad',     addPrompt:'Add a new salad recipe to my recipe book' },
+  { key:'desserts', label:'Desserts', icon:'ti-ice-cream', addPrompt:'Add a new dessert recipe to my recipe book' },
+  { key:'chaat',    label:'Chaat',    icon:'ti-bowl',      addPrompt:'Add a new chaat recipe to my recipe book' },
+  { key:'drinks',   label:'Drinks',   icon:'ti-glass',     addPrompt:'Add a new drink recipe to my recipe book' },
+  { key:'dips',     label:'Dips',     icon:'ti-sauce',     addPrompt:'Add a new dip recipe to my recipe book' },
+  { key:'other',    label:'Other',    icon:'ti-dots',      addPrompt:'Add a new recipe to the Other section of my recipe book' },
+];
+
+const FRESH_DB = {
+  salads:[{
+    id:'s1',
+    title:'Viral Asian Cucumber Salad',
+    tags:['Quick & Easy','Vegan','No cook'],
+    photo:'/mnt/user-data/uploads/preview.webp',
+    source:'https://www.instagram.com/reel/DWIwdvDCLP9/?igsh=M3FpZHdtMWFjNmRp',
+    sourceLabel:'instagram.com/reel/DWIwdvDCLP9',
+    sourceBy:'@mumbaifoodiz',
+    ingredients:[
+      {n:'English cucumber',q:'2, thinly sliced'},
+      {n:'Roasted peanuts',q:'crushed, to taste'},
+      {n:'Sesame seeds',q:'1 tbsp, toasted'},
+      {n:'Garlic',q:'1 tsp, chopped'},
+      {n:'Chili flakes',q:'½ tsp'},
+      {n:'Salt',q:'as per taste'},
+      {n:'Olive / sesame oil',q:'1 tbsp'},
+      {n:'Lemon juice',q:'1 tbsp'},
+      {n:'Honey',q:'1 tsp'},
+    ],
+    steps:[
+      'Slice cucumbers and place them in a bowl.',
+      'Add crushed peanuts and toasted sesame seeds.',
+      'In a small bowl, combine garlic, chili flakes, and salt.',
+      'Heat oil and pour over the garlic mixture to temper.',
+      'Stir in lemon juice and honey to make the dressing.',
+      'Pour dressing over cucumbers, toss well and serve immediately.',
+    ],
+    tip:'Use sesame oil for a more authentic Asian flavour. Best served fresh — cucumbers release water if left too long!'
+  }],
+  desserts:[],chaat:[],drinks:[],dips:[],other:[]
+};
+
+let db = null;
+let activeSection = 'salads';
+
+async function loadDB() {
+  try {
+    const res = await window.storage.get('recipebook-data');
+    if (res && res.value) {
+      db = JSON.parse(res.value);
+      // Always update the photo path for s1 to latest uploaded file
+      if (db.salads && db.salads[0] && db.salads[0].id === 's1') {
+        db.salads[0].photo = '/mnt/user-data/uploads/preview.webp';
+      }
+      await window.storage.set('recipebook-data', JSON.stringify(db));
+    } else {
+      db = JSON.parse(JSON.stringify(FRESH_DB));
+      await window.storage.set('recipebook-data', JSON.stringify(db));
+    }
+  } catch(e) {
+    db = JSON.parse(JSON.stringify(FRESH_DB));
+  }
+  render();
+}
+
+function totalCount() {
+  return SECTIONS.reduce((s,sec) => s + (db[sec.key]||[]).length, 0);
+}
+
+function render() {
+  const total = totalCount();
+  document.getElementById('total-badge').textContent = total + (total===1?' recipe':' recipes');
+  document.getElementById('header-sub').textContent = '6 sections · ' + total + (total===1?' recipe':' recipes') + ' saved';
+  renderTabs();
+  renderPanel();
+}
+
+function renderTabs() {
+  document.getElementById('tabs-row').innerHTML = SECTIONS.map(s => {
+    const count = (db[s.key]||[]).length;
+    const isActive = s.key === activeSection;
+    return `<div class="tab${isActive?' active-'+s.key:''}" onclick="switchTab('${s.key}')">
+      <i class="ti ${s.icon}" style="font-size:12px;vertical-align:-1px;margin-right:3px;" aria-hidden="true"></i>${s.label}${count>0?' ('+count+')':''}
+    </div>`;
+  }).join('');
+}
+
+function renderPanel() {
+  const sec = SECTIONS.find(s=>s.key===activeSection);
+  const recipes = db[activeSection]||[];
+  let html = `<div class="sec-strip ss-${sec.key}">
+    <i class="ti ${sec.icon}" style="font-size:17px;" aria-hidden="true"></i>
+    <span class="ss-title">${sec.label}</span>
+    <span class="ss-count">${recipes.length} recipe${recipes.length!==1?'s':''}</span>
+  </div>`;
+
+  if (recipes.length===0) {
+    html += `<div class="empty">
+      <div class="empty-icon"><i class="ti ${sec.icon}" aria-hidden="true"></i></div>
+      <div class="empty-txt">No ${sec.label.toLowerCase()} recipes yet.<br>Share one and I'll add it here!</div>
+    </div>`;
+  } else {
+    recipes.forEach((r,i) => { html += renderCard(r, i+1, sec.key); });
+  }
+
+  html += `<button class="add-btn" onclick="sendPrompt('${sec.addPrompt}')">
+    <i class="ti ti-plus" style="font-size:15px;" aria-hidden="true"></i> Add ${sec.label.toLowerCase()} recipe ↗
+  </button>`;
+
+  document.getElementById('panel-area').innerHTML = html;
+}
+
+function renderCard(r, num, secKey) {
+  const photoHtml = r.photo
+    ? `<img class="card-photo" src="${r.photo}" alt="${r.title}" onerror="this.style.display='none'" />`
+    : `<div style="height:80px;background:#EAF3DE;display:flex;align-items:center;justify-content:center;"><i class="ti ti-chef-hat" style="font-size:32px;color:#97C459;" aria-hidden="true"></i></div>`;
+
+  const tagsHtml = (r.tags||[]).map(t=>`<span class="recipe-tag">${t}</span>`).join('');
+  const ingHtml  = (r.ingredients||[]).map(ing=>`<div class="ing-item"><div class="ing-name">${ing.n}</div><div class="ing-qty">${ing.q}</div></div>`).join('');
+  const stepsHtml= (r.steps||[]).map((s,i)=>`<div class="step"><div class="step-n">${i+1}</div><div class="step-t">${s}</div></div>`).join('');
+  const sourceHtml = r.source ? `<div class="source-row">
+    <i class="ti ti-brand-instagram" style="font-size:15px;color:#D4537E;flex-shrink:0;" aria-hidden="true"></i>
+    <span style="font-size:11px;color:var(--color-text-secondary);white-space:nowrap;">Source:</span>
+    <a class="source-link" href="${r.source}" target="_blank">${r.sourceLabel||r.source}</a>
+    <i class="ti ti-external-link" style="font-size:12px;color:var(--color-text-secondary);flex-shrink:0;" aria-hidden="true"></i>
+  </div>${r.sourceBy?`<div style="font-size:11px;color:var(--color-text-secondary);padding-left:4px;margin-bottom:8px;">by ${r.sourceBy}</div>`:''}` : '';
+  const tipHtml = r.tip ? `<div class="tip"><div class="tip-label"><i class="ti ti-bulb" style="font-size:12px;vertical-align:-1px;" aria-hidden="true"></i> Tip</div><div class="tip-text">${r.tip}</div></div>` : '';
+
+  return `<div class="recipe-card">
+    <div class="card-photo-wrap">
+      ${photoHtml}
+      <div class="photo-overlay-inner">
+        <div class="recipe-num-pill">${secKey.charAt(0).toUpperCase()+secKey.slice(1)} · #${num}</div>
+        <div class="recipe-title-overlay">${r.title}</div>
+        <div class="recipe-tags">${tagsHtml}</div>
+      </div>
+    </div>
+    <div class="card-body">
+      ${sourceHtml}
+      <div class="sec-label"><i class="ti ti-basket" style="font-size:14px;" aria-hidden="true"></i>Ingredients</div>
+      <div class="ing-grid">${ingHtml}</div>
+      <div class="sec-label"><i class="ti ti-list-numbers" style="font-size:14px;" aria-hidden="true"></i>Method</div>
+      <div class="steps">${stepsHtml}</div>
+      ${tipHtml}
+    </div>
+  </div>`;
+}
+
+function switchTab(key) {
+  activeSection = key;
+  renderTabs();
+  renderPanel();
+}
+
+loadDB();
+</script>
